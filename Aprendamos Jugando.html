@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Aprendemos Jugando!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --color-azul-cielo: #87CEEB;
+            --color-naranja-divertido: #FF7A00;
+            --color-cian-genial: #5BC0EB;
+            --color-rosa-alegre: #FF4081;
+            --color-verde-jugueton: #8BC34A;
+            --color-fondo-claro: #FFFDE7;
+            --color-texto-oscuro: #3D3D3D;
+            --color-amarillo-brillante: #FFD700;
+            --bg-dientes:#E6F3FF;
+            --primary-dientes:#1e90ff;
+            --accent-dientes:#ffb703;
+            --ok-dientes:#2ecc71;
+            --bad-dientes:#ff6b6b;
+            --ink-dientes:#163253;
+        }
+        body {
+            font-family: 'Comic Neue', 'Gochi Hand', cursive, sans-serif;
+            margin: 0;
+            background-color: #A0D394;
+            color: var(--color-texto-oscuro);
+        }
+        header {
+            background-color: var(--color-azul-cielo);
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/b3/Cartoon_Cloud_Tile.png');
+            background-repeat: repeat;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 5px solid var(--color-naranja-divertido);
+        }
+        header h1 {
+            margin: 0;
+            color: white;
+            text-shadow: 3px 3px 0 #004F73;
+            font-size: 3em;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.5em;
+            text-shadow: 1px 1px 0 #004F73;
+            transition: transform 0.2s ease-in-out;
+        }
+        nav a:hover {
+            transform: scale(1.1);
+        }
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1596464716127-3b51a4a2e1d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero .quote {
+            font-size: 2.5em;
+            font-family: 'Gochi Hand', cursive;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0 rgba(0,0,0,0.8);
+            color: white;
+        }
+        .hero .quote small {
+            font-size: 0.5em;
+            color: white;
+            display: block;
+            margin-top: 10px;
+        }
+        .hero button {
+            background-color: var(--color-naranja-divertido);
+            border: 3px solid white;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--color-rosa-alegre);
+            transition: all 0.2s ease-in-out;
+        }
+        .hero button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 var(--color-rosa-alegre);
+        }
+        .section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .section h3 {
+            color: var(--color-rosa-alegre);
+            font-family: 'Gochi Hand', cursive;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 0 var(--color-verde-jugueton);
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .game-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 0 var(--color-cian-genial);
+            border: 4px solid var(--color-cian-genial);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 0 var(--color-naranja-divertido);
+            border-color: var(--color-naranja-divertido);
+        }
+        .game-card h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--color-naranja-divertido);
+            font-size: 1.5em;
+        }
+        .game-card i {
+            font-size: 3em;
+            color: var(--color-verde-jugueton);
+            margin-bottom: 15px;
+        }
+        .games-grid .game-card:nth-child(even) i {
+            color: var(--color-rosa-alegre);
+        }
+        footer {
+            background-color: var(--color-cian-genial);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 5px solid var(--color-amarillo-brillante);
+        }
+        footer p {
+            margin: 0;
+            font-weight: bold;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: auto;
+        }
+        input, textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: 3px solid var(--color-azul-cielo);
+            background-color: white;
+            font-size: 1em;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-naranja-divertido);
+        }
+        form button {
+            background-color: var(--color-naranja-divertido);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 5px 0 var(--color-rosa-alegre);
+            transition: all 0.2s ease-in-out;
+        }
+        form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 var(--color-rosa-alegre);
+        }
+        .age-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .age-modal-content {
+            background-color: var(--color-fondo-claro);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid var(--color-naranja-divertido);
+            max-width: 90%;
+            width: 500px;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .age-modal-content h3 {
+            font-size: 2em;
+            color: var(--color-rosa-alegre);
+            margin-bottom: 20px;
+        }
+        .age-modal-content p {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .age-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+        .age-buttons button {
+            background-color: var(--color-verde-jugueton);
+            color: white;
+            border: 3px solid white;
+            padding: 15px 25px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--color-cian-genial);
+            transition: all 0.2s ease-in-out;
+        }
+        .age-buttons button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 var(--color-cian-genial);
+        }
+        .age-buttons button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 0 var(--color-cian-genial);
+        }
+        #modal-close-btn {
+            background-color: var(--color-naranja-divertido);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        body.game-active > #main-content {
+            display: none;
+        }
+        #juego-3-anios, #juego-letras, #juego-colores, #juego-figuras, #juego-lavarse-dientes, #juego-emojis {
+            display: none;
+        }
+        body.game-active #juego-3-anios,
+        body.game-active #juego-letras,
+        body.game-active #juego-colores,
+        body.game-active #juego-figuras,
+        body.game-active #juego-lavarse-dientes,
+        body.game-active #juego-emojis {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            background-color: #f7f3e6;
+            color: #3e2723;
+        }
+        #juego-3-anios h1, #juego-letras h1, #juego-colores h1, #juego-figuras h1, #juego-lavarse-dientes h1, #juego-emojis h1 {
+            color: #5d4037;
+            font-size: clamp(2em, 5vw, 3.5em);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 20px;
+        }
+        #juego-3-anios .animals-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 200px;
+            margin-bottom: 30px;
+        }
+        #juego-3-anios .animal-icon {
+            font-size: clamp(3em, 10vw, 8em);
+            transition: transform 0.2s;
+        }
+        #juego-3-anios .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        #juego-3-anios .option-button {
+            padding: 15px 30px;
+            font-size: clamp(1em, 4vw, 2em);
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #5d4037;
+            border-radius: 10px;
+            background-color: #8d6e63;
+            color: #fff;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #juego-3-anios .option-button:hover {
+            background-color: #795548;
+        }
+        #juego-3-anios .option-button:active {
+            transform: scale(0.95);
+        }
+        #juego-3-anios .end-message {
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            color: #5d4037;
+            margin-top: 20px;
+        }
+        #juego-3-anios .go-back-btn, #juego-letras .go-back-btn, #juego-colores .go-back-btn, #juego-figuras .go-back-btn, #juego-lavarse-dientes .go-back-btn, #juego-emojis .go-back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background-color: white;
+            color: #FF7A00;
+            border: 2px solid #FF4081;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #FF4081;
+            transition: all 0.2s ease-in-out;
+            z-index: 20;
+        }
+        #juego-3-anios .go-back-btn:hover, #juego-letras .go-back-btn:hover, #juego-colores .go-back-btn:hover, #juego-figuras .go-back-btn:hover, #juego-lavarse-dientes .go-back-btn:hover, #juego-emojis .go-back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #FF4081;
+        }
+        .game-guide details {
+            margin-top: 30px;
+            background-color: #fce4b3;
+            border-radius: 15px;
+            padding: 15px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .game-guide summary {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #795548;
+            cursor: pointer;
+        }
+        .game-guide ul {
+            text-align: left;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .game-guide li {
+            list-style-type: '🐾';
+            padding-left: 10px;
+            margin-bottom: 8px;
+        }
+        .game-guide-letras {
+            position: relative;
+            z-index: 10;
+            width: 80%;
+            max-width: 600px;
+        }
+        .game-guide-colores {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 600px;
+            z-index: 10;
+        }
+        .game-guide-colores details {
+            background-color: #fce4b3;
+            border-radius: 15px;
+            padding: 15px;
+        }
+        #juego-figuras h1 {
+            color: #5d4037;
+            font-size: clamp(2em, 5vw, 3.5em);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 20px;
+            text-align: center;
+        }
+        #figurasCanvas {
+            background-color: #e0f7fa;
+            border: 5px solid var(--color-naranja-divertido);
+            cursor: grab;
+            border-radius: 20px;
+            box-shadow: 0 10px 0 var(--color-cian-genial);
+        }
+        .game-guide-figuras {
+            position: relative;
+            z-index: 10;
+            width: 80%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+        #juego-lavarse-dientes {
+            background: var(--bg-dientes);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #juego-lavarse-dientes .app{
+            max-width:1100px;
+            margin:0 auto;
+            padding:16px;
+        }
+        #juego-lavarse-dientes .card{
+            background:white;
+            border-radius:18px;
+            box-shadow:0 8px 24px rgba(0,0,0,.08);
+            padding:16px;
+            width: 100%;
+        }
+        #juego-lavarse-dientes .toolbar{
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            align-items:center;
+        }
+        #juego-lavarse-dientes .btn{
+            cursor:pointer;
+            border:0;
+            border-radius:14px;
+            padding:12px 16px;
+            font-weight:700;
+        }
+        #juego-lavarse-dientes .btn.primary{
+            background:var(--primary-dientes);
+            color:white;
+        }
+        #juego-lavarse-dientes .btn.ghost{
+            background:#eef6ff;
+            color:var(--primary-dientes);
+        }
+        #juego-lavarse-dientes .btn.success{
+            background:var(--ok-dientes);
+            color:white;
+        }
+        #juego-lavarse-dientes .btn.warn{
+            background:var(--accent-dientes);
+        }
+        #juego-lavarse-dientes .btn:active{
+            transform:scale(.98);
+        }
+        #juego-lavarse-dientes .spacer{
+            flex:1;
+        }
+        #juego-lavarse-dientes .tabs{
+            display:flex;
+            gap:8px;
+            margin:14px 0;
+        }
+        #juego-lavarse-dientes .tab{
+            flex:1;
+            text-align:center;
+            background:#d9ecff;
+            color:#0b5ca9;
+            padding:12px;
+            border-radius:12px;
+            font-weight:800;
+            cursor:pointer;
+            user-select:none;
+        }
+        #juego-lavarse-dientes .tab.active{
+            background:white;
+            color:var(--primary-dientes);
+            box-shadow:0 6px 16px rgba(0,0,0,.08);
+        }
+        #juego-lavarse-dientes .steps{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+            gap:12px;
+        }
+        #juego-lavarse-dientes .slot,.piece{
+            border-radius:16px;
+            padding:10px;
+            text-align:center;
+        }
+        #juego-lavarse-dientes .slot{
+            background:#f4f8ff;
+            border:2px dashed #b8d7ff;
+            min-height:92px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            color:#6b8bbd;
+        }
+        #juego-lavarse-dientes .piece{
+            background:#fff;
+            border:2px solid #cfe4ff;
+            box-shadow:0 6px 14px rgba(30,144,255,.12);
+            font-weight:800;
+            color:#0b4b8e;
+        }
+        #juego-lavarse-dientes .piece.dragging{
+            opacity:.6;
+        }
+        #juego-lavarse-dientes .piece .emoji{
+            font-size:36px;
+            display:block;
+        }
+        #juego-lavarse-dientes .row{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+        }
+        @media (max-width:860px){
+            #juego-lavarse-dientes .row{
+                grid-template-columns:1fr;
+            }
+        }
+        #juego-lavarse-dientes .title{
+            font-size:22px;
+            margin:8px 0 6px;
+        }
+        #juego-lavarse-dientes .hint{
+            color:#416ea6;
+            margin:4px 0 10px;
+        }
+        #juego-lavarse-dientes .progress{
+            height:14px;
+            background:#e3f0ff;
+            border-radius:999px;
+            overflow:hidden;
+        }
+        #juego-lavarse-dientes .bar{
+            height:100%;
+            background:linear-gradient(90deg, #1e90ff, #6fb8ff);
+            width:0%;
+        }
+        #juego-lavarse-dientes .playground{
+            display:grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap:16px;
+            align-items:stretch;
+        }
+        @media (max-width:860px){
+            #juego-lavarse-dientes .playground{
+                grid-template-columns:1fr;
+            }
+        }
+        #juego-lavarse-dientes .mouthWrap{
+            position:relative;
+            aspect-ratio: 4/3;
+            background:linear-gradient(180deg,#fff 0,#f4f8ff 100%);
+            border-radius:20px;
+            box-shadow:inset 0 0 0 3px #e1eeff;
+        }
+        #juego-lavarse-dientes svg{
+            width:100%;
+            height:100%;
+        }
+        #juego-lavarse-dientes .plaque{
+            fill:#ffd24d;
+            opacity:.85;
+            transition:opacity .25s ease;
+        }
+        #juego-lavarse-dientes .plaque.cleaned{
+            opacity:0;
+        }
+        #juego-lavarse-dientes .brush{
+            position:absolute;
+            width:120px;
+            height:36px;
+            border-radius:18px;
+            background:linear-gradient(90deg,#1e90ff,#6fb8ff);
+            top:12px;
+            left:12px;
+            box-shadow:0 8px 18px rgba(0,0,0,.18);
+            display:flex;
+            align-items:center;
+        }
+        #juego-lavarse-dientes .brush::before{
+            content:"";
+            width:28px;
+            height:28px;
+            border-radius:6px;
+            background:#fff;
+            margin-left:6px;
+            box-shadow:inset 0 0 0 3px #d0e6ff;
+        }
+        #juego-lavarse-dientes .brushLabel{
+            position:absolute;
+            top:-28px;
+            left:0;
+            font-weight:800;
+            color:#0b4b8e;
+        }
+        #juego-lavarse-dientes .zoneBadges{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:8px;
+        }
+        #juego-lavarse-dientes .zone{
+            background:#f1f8ff;
+            border:2px solid #d2e7ff;
+            border-radius:12px;
+            padding:10px;
+            text-align:center;
+            font-weight:800;
+        }
+        #juego-lavarse-dientes .zone.done{
+            background:#e7ffe7;
+            border-color:#b7f1c1;
+        }
+        #juego-lavarse-dientes .confetti{
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+        }
+        #juego-lavarse-dientes details.guia{
+            background:#fef9e7;
+            border-radius:16px;
+            padding:12px;
+            border:2px dashed #ffe08a;
+        }
+        #juego-lavarse-dientes details.guia summary{
+            cursor:pointer;
+            font-weight:800;
+            font-size:18px;
+        }
+        #juego-lavarse-dientes .footerNote{
+            font-size:12px;
+            opacity:.75;
+            text-align:center;
+            margin-top:8px;
+        }
+        .hidden-age {
+            display: none !important;
+        }
+        
+
+        .juego-emojis-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid #0097a7;
+            border-radius: 20px;
+            background-color: #ffffff;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-in-out;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .opciones-emojis {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .emoji-opcion {
+            font-size: 5em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .emoji-opcion:hover {
+            transform: scale(1.2);
+        }
+
+        .mensaje-interaccion {
+            margin-top: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            animation: pulse 0.8s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .correcto { color: #4caf50; }
+        .incorrecto { color: #f44336; }
+        
+        .juego-emojis-container button {
+            background-color: #00bcd4;
+            color: white;
+            font-size: 1.5em;
+            margin: 10px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out, transform 0.1s ease-in-out;
+        }
+        
+        .juego-emojis-container button:hover {
+            background-color: #0097a7;
+            transform: translateY(-2px);
+        }
+
+        .game-active #juego-emojis,
+        .game-active #juego-lavarse-dientes {
+            display: flex;
+            justify-content: flex-start;
+            padding-top: 100px;
+            background-color: #f7f3e6;
+        }
+
+    </style>
+</head>
+<body>
+    <main id="main-content">
+        <header>
+            <h1>¡Aprendemos Jugando!</h1>
+            <nav>
+                <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#juegos"><i class="fas fa-gamepad"></i> Juegos</a>
+                <a href="#guia"><i class="fas fa-chalkboard-teacher"></i> Guía para Padres</a>
+                <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
+            </nav>
+        </header>
+        <section id="inicio" class="hero">
+            <h2 class="quote">"El juego es el trabajo más importante de los niños, ya que a través de él aprenden y desarrollan habilidades sociales, emocionales y cognitivas."<br><small>- Lev Vygotsky.</small></h2>
+            <button onclick="location.href='#juegos'">¡Comienza a jugar ahora!</button>
+        </section>
+        <section id="juegos" class="section">
+            <h3><i class="fas fa-star"></i> Juegos Educativos</h3>
+            <div class="games-grid">
+                <div class="game-card" data-game-id="counting-animals">
+                    <i class="fas fa-paw"></i>
+                    <h4>Contando animales</h4>
+                    <p>Aprende los números jugando.</p>
+                </div>
+                <div class="game-card" data-game-id="find-the-letter">
+                    <i class="fas fa-spell-check"></i>
+                    <h4>Encuentra la letra</h4>
+                    <p>Identifica letras de forma divertida.</p>
+                </div>
+                <div class="game-card" data-game-id="bouncing-colors">
+                    <i class="fas fa-palette"></i>
+                    <h4>Colores saltarines</h4>
+                    <p>Descubre y nombra colores.</p>
+                </div>
+                <div class="game-card" data-game-id="what-shape-is-it">
+                    <i class="fas fa-shapes"></i>
+                    <h4>¿Qué forma es esta?</h4>
+                    <p>Reconoce figuras geométricas.</p>
+                </div>
+                <div class="game-card" data-game-id="brushing-time">
+                    <i class="fas fa-tooth"></i>
+                    <h4>Hora de lavarse los dientes</h4>
+                    <p>Aprende rutinas saludables.</p>
+                </div>
+                <div class="game-card" data-game-id="how-i-feel">
+                    <i class="fas fa-smile"></i>
+                    <h4>¿Cómo me siento hoy?</h4>
+                    <p>Identifica y expresa emociones.</p>
+                </div>
+                <div class="game-card" data-game-id="my-body-is-mine">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Mi cuerpo es mío</h4>
+                    <p>Aprende sobre respeto y cuidado personal.</p>
+                </div>
+            </div>
+        </section>
+        <section id="guia" class="section">
+            <h3><i class="fas fa-book-reader"></i> Guía para Padres</h3>
+            <div class="game-guide">
+                <details>
+                    <summary>Cómo usar los juegos junto con los niños.</summary>
+                    <div>
+                        <p>Cada juego de nuestro sitio cuenta con una guía específica que te ayuda a reforzar el aprendizaje de tu hijo. La encontrarás dentro de cada juego.</p>
+                    </div>
+                </details>
+            </div>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> <a href="https://medlineplus.gov/spanish/ency/patientinstructions/000355.htm" target="_blank" rel="noopener noreferrer">Recomendaciones de tiempo frente a pantallas.</a></li>
+                <div class="game-guide">
+                    <details>
+                        <summary>Cómo hablar sobre emociones y límites.</summary>
+                        <div>
+                            <p>Para la mayoría de los padres, poner límites al comportamiento de los niños pequeños es algo natural: No pegar. No interrumpir. No se cogen los juguetes de las manos de otros niños. Pero a medida que los niños crecen, los límites para la interacción social también son importantes. Tienen que aprender a establecer límites para sí mismos y a respetar los de los demás. Y eso requiere empatía: ser capaz de reconocer lo que los demás quieren y necesitan, así como lo que ellos mismos quieren y necesitan.</p>
+                            <p>Es útil empezar pronto, animando a los niños pequeños a hablar de sus sentimientos y a pensar en lo que pueden estar sintiendo los demás. Por ejemplo, puede preguntar: “¿Cómo crees que se sintió Marcos cuando le quitaste su juguete?”.</p>
+                            <p>También puede pedir a su hijo que piense en cómo se siente cuando su hermana no le deja jugar con sus amigos o no comparte su postre. Luego pregúntele cómo cree que se sentiría ella si él hiciera lo mismo.</p>
+                            <p>Una forma de ayudar a los niños a entender por qué es importante seguir las normas es verlas como algo que funciona en ambos sentidos. Por ejemplo, las personas son dueñas de su propio cuerpo, y no está bien tocarlas si no quieren que lo hagas, al igual que no está bien que alguien te toque de una forma que no te gusta.</p>
+                            <p>También es importante ayudar a los niños a que aprendan a defenderse por sí mismos cuando otros niños se muestran prepotentes. Puede ayudar a su hijo a planificar qué hacer cuando alguien no respeta sus sentimientos o sus límites. Repase algunas frases sencillas que su hijo puede utilizar: “Por favor, basta”. “No me gusta eso”. “Ahora es mi turno”.</p>
+                            <p>Su ejemplo también importa. Cuando los niños oyen a los padres comprobar si están en la misma página antes de tomar decisiones, o preguntar a un amigo cómo se siente sobre algo, es más probable que los niños sigan su ejemplo.</p>
+                            <p>Si desea leer el artículo completo, visite la siguiente liga: <a href="https://childmind.org/es/articulo/como-ensenar-limites-a-los-ninos/" target="_blank" rel="noopener noreferrer">Enseñar límites a los niños</a></p>
+                        </div>
+                    </details>
+                </div>
+            </ul>
+        </section>
+        <section id="contacto" class="section">
+            <h3><i class="fas fa-paper-plane"></i> Contacto</h3>
+            <form id="contactForm">
+                <input type="text" id="contactName" placeholder="Tu Nombre" required>
+                <input type="email" id="contactEmail" placeholder="Correo de Contacto" required>
+                <textarea rows="4" id="contactMessage" placeholder="Escribe tu mensaje mágico..."></textarea>
+                <button type="submit">¡Enviar mensaje!</button>
+            </form>
+        </section>
+        <footer>
+            <p><i class="fas fa-copyright"></i> 2025 ¡Aprendemos Jugando! - Todos los derechos de diversión reservados</p>
+        </footer>
+    </main>
+    <div id="ageModal" class="age-modal-overlay">
+        <div class="age-modal-content">
+            <h3>¡Hola! ¿Qué edad tienes?</h3>
+            <p>Selecciona tu edad para empezar a jugar.</p>
+            <div class="age-buttons">
+                <button class="age-btn" data-age="3">3</button>
+                <button class="age-btn" data-age="4">4</button>
+                <button class="age-btn" data-age="5">5</button>
+                <button class="age-btn" data-age="6">6</button>
+            </div>
+            <p id="ageMessage"></p>
+            <button id="modal-close-btn">Cerrar</button>
+        </div>
+    </div>
+    
+    <div id="juego-3-anios" hidden>
+        <button class="go-back-btn" id="goBackBtnAnimals">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <h1 id="question-text">Ayúdame a contar... ¿cuántos animales ves?</h1>
+        <div class="animals-container" id="animals-container"></div>
+        <p>Toca el número correcto:</p>
+        <div class="options" id="options-container"></div>
+        <div class="game-guide">
+            <details>
+                <summary>Guía para padres</summary>
+                <div>
+                    <p>Este juego se adapta a la edad de tu hijo, aumentando la dificultad de la siguiente manera:</p>
+                    <ul>
+                        <li><i class="fas fa-paw"></i> **3 años:** Contará hasta 5 animales.</li>
+                        <li><i class="fas fa-paw"></i> **4 años:** Contará hasta 10 animales.</li>
+                        <li><i class="fas fa-paw"></i> **5 años:** Contará hasta 15 animales.</li>
+                        <li><i class="fas fa-paw"></i> **6 años:** Contará hasta 20 animales.</li>
+                    </ul>
+                    <p>**Consejos para jugar juntos:**</p>
+                    <ul>
+                        <li>**Cuenten en voz alta:** Anímale a que señale cada animal y diga el número en voz alta.</li>
+                        <li>**Refuerza el aprendizaje:** Cuando acierte, celebra su logro con entusiasmo. Si se equivoca, simplemente dile "Intenta de nuevo" y ayúdale a contar.</li>
+                        <li>**Conecta con la realidad:** Usa el juego como base para contar objetos en casa, juguetes o frutas en la cocina.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+    <div id="juego-letras" hidden>
+        <button class="go-back-btn" id="goBackBtnLetters">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <p id="letras-question-text">Toca la letra: A</p>
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-guide game-guide-letras">
+            <details>
+                <summary>Guía para padres</summary>
+                <div>
+                    <p>Este juego se adapta a la edad de tu hijo, aumentando la dificultad de la siguiente manera:</p>
+                    <ul>
+                        <li><i class="fas fa-book"></i> **3 años:** Solo vocales.</li>
+                        <li><i class="fas fa-book"></i> **4 años:** Vocales y las primeras 5 consonantes.</li>
+                        <li><i class="fas fa-book"></i> **5 años:** Abecedario completo.</li>
+                        <li><i class="fas fa-book"></i> **6 años:** Empieza a formar sílabas simples.</li>
+                    </ul>
+                    <p>**Consejos para jugar juntos:**</p>
+                    <ul>
+                        <li>**Hablen sobre las letras:** Nombren la letra objetivo juntos antes de empezar a buscarla.</li>
+                        <li>**Celebrar los logros:** Refuerza los aciertos con palabras de ánimo para motivarlo.</li>
+                        <li>**Conecta con la realidad:** Señalen las letras en libros, carteles o empaques de comida para reforzar el aprendizaje.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+    <div id="juego-colores" hidden>
+        <button class="go-back-btn" id="goBackBtnColores">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <div class="guide-box">
+            <h2>¡Toca el color!</h2>
+            <p id="targetColorText">Busca el color: </p>
+        </div>
+        <canvas id="colorCanvas"></canvas>
+        <div class="game-guide game-guide-colores">
+            <details>
+                <summary>Guía para padres</summary>
+                <div>
+                    <p>Este juego se adapta a la edad de tu hijo, aumentando la dificultad de la siguiente manera:</p>
+                    <ul>
+                        <li><i class="fas fa-palette"></i> **3 años:** Colores básicos, círculos grandes y movimiento lento. Ideal para reconocer los colores por su nombre.</li>
+                        <li><i class="fas fa-palette"></i> **4-5 años:** Más colores en pantalla, círculos de tamaño mediano y movimiento más rápido. Ayuda a discriminar entre un rango más amplio de tonos.</li>
+                        <li><i class="fas fa-palette"></i> **6 años:** El juego pide el color de un objeto o concepto ("el color del sol", "el color de la fresa"), no solo el nombre. Esto fomenta el pensamiento asociativo y la comprensión del mundo real.</li>
+                    </ul>
+                    <p>**Consejos para jugar juntos:**</p>
+                    <ul>
+                        <li>**Nombren los colores:** Hablen sobre los colores que van apareciendo y los que aciertan para reforzar su aprendizaje.</li>
+                        <li>**Hagan asociaciones:** Para los niños de 6 años, discutan por qué el sol es amarillo o las fresas son rojas para profundizar su entendimiento.</li>
+                        <li>**¡Jueguen con entusiasmo!** Celebren cada acierto y anímenle a seguir intentándolo si se equivoca.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+    <div id="juego-figuras" hidden>
+        <button class="go-back-btn" id="goBackBtnFiguras">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <h1>¡Arrastra las Figuras a la Casa!</h1>
+        <canvas id="figurasCanvas" width="600" height="400"></canvas>
+        <div class="game-guide game-guide-figuras">
+            <details>
+                <summary>Guía para padres</summary>
+                <div>
+                    <p>Este juego se adapta a la edad de tu hijo, aumentando la dificultad de la siguiente manera:</p>
+                    <ul>
+                        <li><i class="fas fa-shapes"></i> **3 años:** Solo aparecen 3 figuras básicas (círculo, cuadrado, triángulo). La tolerancia de encaje es alta para que sea fácil para ellos.</li>
+                        <li><i class="fas fa-shapes"></i> **4 años:** Se añade el rectángulo, y la tolerancia de encaje se reduce ligeramente.</li>
+                        <li><i class="fas fa-shapes"></i> **5-6 años:** Se incluye el rombo, y la tolerancia de encaje es mínima, lo que promueve la precisión. Las figuras aparecen de forma más aleatoria.</li>
+                    </ul>
+                    <p>**Consejos para jugar juntos:**</p>
+                    <ul>
+                        <li>**Nombra las figuras:** Antes de arrastrar, pregúntale a tu hijo qué figura es y de qué color.</li>
+                        <li>**Ayuda con la orientación:** Si le cuesta, guíale a poner la figura en la posición correcta antes de soltarla.</li>
+                        <li>**Celebra cada acierto:** Dale ánimo cada vez que una figura encaje en su lugar.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </div>
+    
+    <div id="juego-lavarse-dientes" hidden>
+        <button class="go-back-btn" id="goBackBtnDientes">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <div class="juego-emojis-container">
+            <h1 id="emoji-game-title"></h1>
+            <p id="emoji-game-instruction"></p>
+            <div id="opciones-emojis" class="opciones-emojis"></div>
+            <div id="emoji-game-message" class="mensaje-interaccion"></div>
+            <div class="game-guide">
+                <details>
+                    <summary>Guía para padres</summary>
+                    <div>
+                        <p>Este juego ayuda a los niños a entender y seguir una rutina de higiene diaria de forma interactiva.</p>
+                        <p>**Cómo usar este juego:**</p>
+                        <ul>
+                            <li>**Refuerza los pasos:** A medida que tu hijo vaya respondiendo, anímalo a repetir cada paso en voz alta para que lo interiorice.</li>
+                            <li>**Jueguen en el baño:** Pueden jugar este juego en el celular antes de lavarse los dientes para refrescar la rutina.</li>
+                            <li>**Celebra el éxito:** Una vez que complete la rutina en el juego, celebren juntos y pongan en práctica los pasos en la vida real.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+    <div id="juego-emojis" hidden>
+        <button class="go-back-btn" id="goBackBtnEmojis">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+        <div class="juego-emojis-container">
+            <h1 id="emoji-game-title"></h1>
+            <p id="emoji-game-instruction"></p>
+            <div id="opciones-emojis" class="opciones-emojis"></div>
+            <div id="emoji-game-message" class="mensaje-interaccion"></div>
+            <div class="game-guide">
+                <details>
+                    <summary>Guía para padres</summary>
+                    <div>
+                        <p>Este juego fue diseñado para ayudar a los niños a identificar y expresar sus emociones, un paso clave para el desarrollo de la inteligencia emocional.</p>
+                        <p>**Cómo usar este juego:**</p>
+                        <ul>
+                            <li>**Nombra las emociones:** Hablen juntos sobre cada emoción que aparece, no solo las de la respuesta correcta.</li>
+                            <li>**Validar los sentimientos:** Después de jugar, pregúntale a tu hijo cómo se siente realmente y valora su respuesta. Ejemplos: "Es normal sentirse triste a veces", "Estoy feliz de que te sientas feliz".</li>
+                            <li>**Conectar con la vida real:** Usen el juego como una herramienta para hablar de los sentimientos en su vida diaria. "Ese personaje se sintió frustrado, ¿te has sentido así alguna vez?".</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+    <script>
+        const gameCards = document.querySelectorAll('.game-card');
+        const ageModal = document.getElementById('ageModal');
+        const ageButtons = document.querySelectorAll('.age-btn');
+        const ageMessage = document.getElementById('ageMessage');
+        const closeBtn = document.getElementById('modal-close-btn');
+        const juego3Anios = document.getElementById('juego-3-anios');
+        const animals = ['🦁', '🐘', '🦒', '🐒', '🦋', '🐼', '🐰', '🐸', '🦆', '🐬', '🐥', '🐙', '🦖', '🐳', '🦀', '🐞', '🦜', '🦢', '🐢', '🐈'];
+        const animalsContainer = document.getElementById('animals-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const goBackBtnAnimals = document.getElementById('goBackBtnAnimals');
+        const goBackBtnLetters = document.getElementById('goBackBtnLetters');
+        const goBackBtnColores = document.getElementById('goBackBtnColores');
+        const goBackBtnFiguras = document.getElementById('goBackBtnFiguras');
+        const goBackBtnDientes = document.getElementById('goBackBtnDientes');
+        const goBackBtnEmojis = document.getElementById('goBackBtnEmojis');
+        const juegoLetras = document.getElementById('juego-letras');
+        const juegoColores = document.getElementById('juego-colores');
+        const juegoFiguras = document.getElementById('juego-figuras');
+        const juegoDientes = document.getElementById('juego-lavarse-dientes');
+        const juegoEmojis = document.getElementById('juego-emojis');
+
+        let currentCount = 1;
+        let gameMaxCount = 5;
+        let currentAnimalIcon = '';
+        let currentGame = null;
+        let currentAge = 0;
+        let letrasJuego = [];
+        let letraObjetivo = '';
+        const canvasLetras = document.getElementById("gameCanvas");
+        const ctxLetras = canvasLetras.getContext("2d");
+        const vocales = ["A", "E", "I", "O", "U"];
+        const abecedarioInicial = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+        const abecedarioCompleto = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "Ñ", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+        const consonantes = ["B", "C", "D", "F", "G", "H", "J", "K", "L", "M", "N", "Ñ", "P", "Q", "R", "S", "T", "V", "W", "X", "Y", "Z"];
+        const silabasSimples = [];
+        for (const consonante of consonantes) {
+            for (const vocal of vocales) {
+                silabasSimples.push(consonante + vocal);
+            }
+        }
+        const coloresLetras = ["#00e676", "#2979ff", "#ff80ab", "#ffeb3b", "#ff9100", "#c62828", "#6a1b9a", "#00838f", "#ef6c00", "#ad1457"];
+        let letrasCayendo = [];
+        let velocidadLetras = 1.5;
+        let intervalIdLetras = null;
+        const nubes = [];
+        for(let i=0; i<15; i++){
+            nubes.push({x: Math.random() * canvasLetras.width, y: Math.random() * canvasLetras.height * 0.2 + 50, w: Math.random() * 150 + 100, h: Math.random() * 60 + 40, velocidad: Math.random() * 0.5 + 0.2});
+        }
+        const canvasColores = document.getElementById("colorCanvas");
+        const ctxColores = canvasColores.getContext("2d");
+        const targetColorText = document.getElementById("targetColorText");
+        const coloresBasicos = [
+            { nombre: "rojo", valor: "#ff5252", concepto: "el color de la fresa" },
+            { nombre: "verde", valor: "#4caf50", concepto: "el color del pasto" },
+            { nombre: "azul", valor: "#2196f3", concepto: "el color del cielo" },
+            { nombre: "amarillo", valor: "#ffeb3b", concepto: "el color del sol" }
+        ];
+        const coloresExtendidos = [
+            ...coloresBasicos,
+            { nombre: "morado", valor: "#9c27b0", concepto: "el color de la uva" },
+            { nombre: "naranja", valor: "#ff9800", concepto: "el color de la naranja" },
+            { nombre: "rosa", valor: "#e91e63", concepto: "el color de la flor" },
+            { nombre: "cafe", valor: "#795548", concepto: "el color del chocolate" }
+        ];
+        let targetColor = coloresBasicos[0];
+        let coloresSaltarines = [];
+        let gravedad = 0.05;
+        let crearColorInterval = null;
+        const figurasCanvas = document.getElementById('figurasCanvas');
+        const ctxFiguras = figurasCanvas.getContext('2d');
+        const coloresFiguras = ['#f44336', '#2196f3', '#4caf50', '#ffeb3b', '#9c27b0'];
+        let figuras = [];
+        const casa = {
+            cuadrado: { x: 220, y: 230, size: 40, color: coloresFiguras[0] },
+            triángulo: { points: [{ x: 80, y: 200 }, { x: 180, y: 80 }, { x: 330, y: 200 }], color: coloresFiguras[1] },
+            círculo: { x: 450, y: 80, radius: 30, color: coloresFiguras[2] },
+            rectángulo: { x: 120, y: 260, width: 60, height: 60, color: coloresFiguras[3] },
+            rombo: { points: [{ x: 450, y: 150 }, { x: 500, y: 200 }, { x: 450, y: 250 }, { x: 400, y: 200 }], color: coloresFiguras[4] }
+        };
+        let dragging = false;
+        let draggedObject = null;
+        let offsetX, offsetY;
+        let figurasEnCasa = {};
+        let completado = false;
+        const voice = {
+            on: false,
+            speak(txt) {
+                try {
+                    if (!this.on || !window.speechSynthesis) return;
+                    const u = new SpeechSynthesisUtterance(txt);
+                    u.lang = "es-MX";
+                    u.rate = 1;
+                    speechSynthesis.cancel();
+                    speechSynthesis.speak(u);
+                } catch (e) {}
+            }
+        };
+        
+        const showAgeModal = (gameId) => {
+            currentGame = gameId;
+            ageModal.style.display = 'flex';
+            ageMessage.textContent = '';
+        };
+        const speak = (text) => {
+            if (!window.speechSynthesis) {
+                console.warn("Speech Synthesis no es compatible con este navegador.");
+                return;
+            }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-ES';
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+        };
+        const getRandomAnimalIcon = () => {
+            const randomIndex = Math.floor(Math.random() * animals.length);
+            return animals[randomIndex];
+        };
+        const loadGameAnimals = () => {
+            if (currentCount > gameMaxCount) {
+                questionText.innerText = `¡Felicidades! ¡Contaste hasta ${gameMaxCount}!`;
+                animalsContainer.innerHTML = '';
+                optionsContainer.innerHTML = `<div class="end-message">¡Lo lograste!</div>`;
+                speak(`¡Felicidades! ¡Contaste hasta ${gameMaxCount}!`);
+                return;
+            }
+            animalsContainer.innerHTML = '';
+            for (let i = 0; i < currentCount; i++) {
+                const animalIcon = document.createElement('span');
+                animalIcon.classList.add('animal-icon');
+                animalIcon.innerText = currentAnimalIcon;
+                animalsContainer.appendChild(animalIcon);
+            }
+            questionText.innerText = 'Ayúdame a contar... ¿cuántos animales ves?';
+            speak('Ayúdame a contar, ¿cuántos animales ves?');  
+            setupOptions();
+        };
+        const setupOptions = () => {
+            optionsContainer.innerHTML = '';
+            const correctOption = currentCount;
+            const options = new Set();
+            options.add(correctOption);
+            while (options.size < 4) {
+                const randomOffset = Math.floor(Math.random() * 5) + 1;
+                const isPositive = Math.random() < 0.5;
+                const randomOption = isPositive ? correctOption + randomOffset : correctOption - randomOffset;    
+                if (randomOption > 0 && randomOption <= gameMaxCount + 3) {
+                    options.add(randomOption);
+                }
+            }
+            const shuffledOptions = Array.from(options).sort(() => Math.random() - 0.5);
+            shuffledOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.classList.add('option-button');
+                button.innerText = option;
+                button.setAttribute('data-value', option);
+                optionsContainer.appendChild(button);
+                button.addEventListener('click', () => {
+                    const selectedValue = parseInt(button.getAttribute('data-value'));
+                    if (selectedValue === currentCount) {
+                        speak('¡Muy bien! ¡Correcto!');
+                        if (navigator.vibrate) navigator.vibrate(300);
+                        currentCount++;
+                        setTimeout(loadGameAnimals, 1500);
+                    } else {
+                        speak('Incorrecto. Intenta de nuevo.');
+                        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                    }
+                });
+            });
+        };
+        const loadLetterGame = () => {
+            if (intervalIdLetras) clearInterval(intervalIdLetras);
+            letrasCayendo = [];
+            letrasJuego = [];
+            if (currentAge === 3) {
+                letrasJuego = vocales;
+                velocidadLetras = 1.5;
+            } else if (currentAge === 4) {
+                letrasJuego = vocales.concat(consonantes.slice(0, 5));
+                velocidadLetras = 1.8;
+            } else if (currentAge === 5) {
+                letrasJuego = abecedarioCompleto;
+                velocidadLetras = 2.0;
+            } else if (currentAge === 6) {
+                letrasJuego = silabasSimples.slice(0, 20);
+                velocidadLetras = 2.2;
+            }
+            canvasLetras.width = window.innerWidth;
+            canvasLetras.height = window.innerHeight;
+            letraObjetivo = letrasJuego[Math.floor(Math.random() * letrasJuego.length)];
+            document.getElementById('letras-question-text').innerText = `Toca la ${currentAge === 6 ? 'sílaba' : 'letra'}: ${letraObjetivo}`;
+            speak("Hola. Busca y toca la " + (currentAge === 6 ? 'sílaba' : 'letra') + " " + letraObjetivo);
+            intervalIdLetras = setInterval(crearLetra, 1800);  
+        };
+        const crearLetra = () => {
+            const letra = letrasJuego[Math.floor(Math.random() * letrasJuego.length)];
+            const color = coloresLetras[Math.floor(Math.random() * coloresLetras.length)];
+            letrasCayendo.push({
+                letra: letra,
+                x: Math.random() * (canvasLetras.width - 100),
+                y: -60,
+                velocidad: velocidadLetras,
+                color: color
+            });
+        };
+        const dibujarLetras = () => {
+            ctxLetras.clearRect(0, 0, canvasLetras.width, canvasLetras.height);
+            dibujarNubes();
+            letrasCayendo.forEach(l => {
+                ctxLetras.fillStyle = l.color;
+                ctxLetras.font = "bold 100px Comic Neue";
+                ctxLetras.fillText(l.letra, l.x, l.y);
+            });
+        };
+        const moverLetras = () => {
+            letrasCayendo.forEach(l => { l.y += l.velocidad; });
+            letrasCayendo = letrasCayendo.filter(l => l.y < canvasLetras.height + 50);
+        };
+        const dibujarNubes = () => {
+            nubes.forEach(n => {
+                ctxLetras.fillStyle = "#fff";
+                ctxLetras.beginPath();
+                ctxLetras.ellipse(n.x, n.y, n.w/2, n.h/2, 0, 0, Math.PI*2);
+                ctxLetras.fill();
+                ctxLetras.ellipse(n.x - n.w/2.5, n.y+n.h/4, n.w/4, n.h/4, 0, 0, Math.PI*2);
+                ctxLetras.fill();
+                ctxLetras.ellipse(n.x + n.w/2.5, n.y+n.h/4, n.w/4, n.h/4, 0, 0, Math.PI*2);
+                ctxLetras.fill();
+                n.x += n.velocidad;
+                if(n.x - n.w/2 > canvasLetras.width) n.x = -n.w;
+            });
+        };
+        const juegoLetrasLoop = () => {
+            requestAnimationFrame(juegoLetrasLoop);
+            if (juegoLetras.style.display === 'flex') {
+                ctxLetras.clearRect(0, 0, canvasLetras.width, canvasLetras.height);
+                dibujarNubes();
+                dibujarLetras();
+                moverLetras();
+            }
+        };
+        juegoLetrasLoop();
+        canvasLetras.addEventListener("click", (e) => {
+            if (juegoLetras.style.display !== 'flex') return;
+            const rect = canvasLetras.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            letrasCayendo.forEach((l, index) => {
+                if(mouseX > l.x && mouseX < l.x + ctxLetras.measureText(l.letra).width && mouseY > l.y - 100 && mouseY < l.y) {
+                    if(l.letra === letraObjetivo) {
+                        letraObjetivo = letrasJuego[Math.floor(Math.random() * letrasJuego.length)];
+                        document.getElementById('letras-question-text').innerText = `Toca la ${currentAge === 6 ? 'sílaba' : 'letra'}: ${letraObjetivo}`;
+                        speak("¡Muy bien! Ahora toca la " + (currentAge === 6 ? 'sílaba' : 'letra') + " " + letraObjetivo);
+                    } else {
+                        speak("Incorrecto, Intenta de nuevo");
+                    }
+                    letrasCayendo.splice(index, 1);
+                }
+            });
+        });
+        const loadColorGame = () => {
+            if(crearColorInterval) clearInterval(crearColorInterval);
+            coloresSaltarines = [];
+            canvasColores.width = window.innerWidth;
+            canvasColores.height = window.innerHeight;
+            let coloresDisponibles;
+            let radio, velocidad, intervalo;
+            let instruccion;
+            if (currentAge === 3) {
+                coloresDisponibles = coloresBasicos;
+                radio = 50;
+                velocidad = - (Math.random() * 3 + 5);
+                intervalo = 2500;
+                targetColor = coloresDisponibles[Math.floor(Math.random() * coloresDisponibles.length)];
+                instruccion = `Busca el color: ${targetColor.nombre}`;
+                speak(`Hola. Toca el color ${targetColor.nombre}`);
+            } else if (currentAge === 4 || currentAge === 5) {
+                coloresDisponibles = coloresExtendidos;
+                radio = 40;
+                velocidad = - (Math.random() * 4 + 6);
+                intervalo = 1800;
+                targetColor = coloresDisponibles[Math.floor(Math.random() * coloresDisponibles.length)];
+                instruccion = `Busca el color: ${targetColor.nombre}`;
+                speak(`Hola. Toca el color ${targetColor.nombre}`);
+            } else if (currentAge === 6) {
+                coloresDisponibles = coloresExtendidos;
+                radio = 30;
+                velocidad = - (Math.random() * 5 + 7);
+                intervalo = 1200;
+                targetColor = coloresDisponibles[Math.floor(Math.random() * coloresDisponibles.length)];
+                instruccion = `Busca el color: ${targetColor.concepto}`;
+                speak(`Hola. Toca ${targetColor.concepto}`);
+            }  
+            targetColorText.textContent = instruccion;
+            crearColorInterval = setInterval(() => crearColorSaltarin(coloresDisponibles, radio, velocidad), intervalo);
+        };
+        const crearColorSaltarin = (colores, radio, velocidadY) => {
+            const color = colores[Math.floor(Math.random() * colores.length)];
+            const x = Math.random() * (canvasColores.width - radio * 2) + radio;
+            const y = canvasColores.height + radio;
+            coloresSaltarines.push({ x, y, radio, color, velocidadY, bouncing: true });
+        };
+        const dibujarColoresSaltarines = () => {
+            ctxColores.clearRect(0, 0, canvasColores.width, canvasColores.height);
+            coloresSaltarines.forEach(c => {
+                ctxColores.beginPath();
+                ctxColores.arc(c.x, c.y, c.radio, 0, Math.PI * 2);
+                ctxColores.fillStyle = c.color.valor;
+                ctxColores.fill();
+                ctxColores.closePath();
+            });
+        };
+        const moverColoresSaltarines = () => {
+            coloresSaltarines.forEach(c => {
+                c.y += c.velocidadY;
+                c.velocidadY += gravedad;
+                if (c.y + c.radio > canvasColores.height) {
+                    c.y = canvasColores.height - c.radio;
+                    c.velocidadY *= -0.8;
+                }
+            });
+        };
+        const juegoColoresLoop = () => {
+            requestAnimationFrame(juegoColoresLoop);
+            if (juegoColores.style.display === 'flex') {
+                dibujarColoresSaltarines();
+                moverColoresSaltarines();
+            }
+        };
+        canvasColores.addEventListener("click", (e) => {
+            if (juegoColores.style.display !== 'flex') return;
+            const rect = canvasColores.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            for (let i = coloresSaltarines.length - 1; i >= 0; i--) {
+                const c = coloresSaltarines[i];
+                const distancia = Math.sqrt((c.x - mouseX) ** 2 + (c.y - mouseY) ** 2);
+                if (distancia < c.radio) {
+                    if (c.color.nombre === targetColor.nombre) {
+                        const coloresDisponibles = currentAge === 3 ? coloresBasicos : coloresExtendidos;
+                        targetColor = coloresDisponibles[Math.floor(Math.random() * coloresDisponibles.length)];
+                        const instruccion = `Busca el color: ${currentAge === 6 ? targetColor.concepto : targetColor.nombre}`;
+                        targetColorText.textContent = instruccion;
+                        speak(`¡Muy bien! Ahora toca ${currentAge === 6 ? targetColor.concepto : `el color ${targetColor.nombre}`}`);
+                    } else {
+                        speak("Inténtalo de nuevo");
+                    }
+                    coloresSaltarines.splice(i, 1);
+                    break;
+                }
+            }
+        });
+        juegoColoresLoop();
+        function loadFigurasGame() {
+            figurasEnCasa = {
+                cuadrado: false,
+                triángulo: false,
+                círculo: false,
+                rectángulo: false,
+                rombo: false
+            };
+            completado = false;
+            let figurasDisponibles;
+            if (currentAge === 3) {
+                figurasDisponibles = ['cuadrado', 'triángulo', 'círculo'];
+            } else if (currentAge === 4) {
+                figurasDisponibles = ['cuadrado', 'triángulo', 'círculo', 'rectángulo'];
+            } else {    
+                figurasDisponibles = ['cuadrado', 'triángulo', 'círculo', 'rectángulo', 'rombo'];
+            }
+            figuras = figurasDisponibles.map(nombre => {
+                let figura;
+                switch(nombre) {
+                    case 'cuadrado':
+                        figura = { nombre: 'cuadrado', color: coloresFiguras[0], size: 50 };
+                        break;
+                    case 'triángulo':
+                        figura = { nombre: 'triángulo', color: coloresFiguras[1], points: [{ x: 0, y: 0 }, { x: 50, y: -50 }, { x: 100, y: 0 }] };
+                        break;
+                    case 'círculo':
+                        figura = { nombre: 'círculo', color: coloresFiguras[2], radius: 30 };
+                        break;
+                    case 'rectángulo':
+                        figura = { nombre: 'rectángulo', color: coloresFiguras[3], width: 80, height: 40 };
+                        break;
+                    case 'rombo':
+                        figura = { nombre: 'rombo', color: coloresFiguras[4], points: [{ x: 0, y: -25 }, { x: 50, y: 25 }, { x: 0, y: 75 }, { x: -50, y: 25 }] };
+                        break;
+                }
+                return figura;
+            }).sort(() => Math.random() - 0.5);
+            const startY = 50;
+            const startX = 50;
+            const spacing = 100;
+            figuras.forEach((figura, index) => {
+                if (figura.points) {
+                    const basePoint = { x: startX + spacing * index, y: startY + spacing * index };
+                    figura.points = figura.points.map(p => ({ x: basePoint.x + p.x, y: basePoint.y + p.y }));
+                } else {
+                    figura.x = startX + spacing * index;
+                    figura.y = startY + spacing * index;
+                }
+            });
+            dibujarTodoFiguras();
+            speak('Arrastra las figuras a su lugar.');
+        }
+        function dibujarSiluetaCasa() {
+            ctxFiguras.lineWidth = 2;
+            ctxFiguras.strokeStyle = '#ccc';
+            ctxFiguras.fillStyle = '#eee';
+            ctxFiguras.fillRect(80, 200, 220, 120);
+            ctxFiguras.strokeRect(80, 200, 220, 120);
+            ctxFiguras.beginPath();
+            ctxFiguras.moveTo(80, 200);
+            ctxFiguras.lineTo(180, 80);
+            ctxFiguras.lineTo(330, 200);
+            ctxFiguras.closePath();
+            ctxFiguras.fill();
+            ctxFiguras.stroke();
+            ctxFiguras.fillRect(120, 260, 60, 60);
+            ctxFiguras.strokeRect(120, 260, 60, 60);
+            ctxFiguras.fillRect(220, 230, 40, 40);
+            ctxFiguras.strokeRect(220, 230, 40, 40);
+            ctxFiguras.beginPath();
+            ctxFiguras.arc(450, 80, 30, 0, Math.PI * 2);
+            ctxFiguras.fill();
+            ctxFiguras.stroke();
+            if (currentAge >= 5) {
+                ctxFiguras.beginPath();
+                ctxFiguras.moveTo(450, 150);
+                ctxFiguras.lineTo(500, 200);
+                ctxFiguras.lineTo(450, 250);
+                ctxFiguras.lineTo(400, 200);
+                ctxFiguras.closePath();
+                ctxFiguras.fill();
+                ctxFiguras.stroke();
+            }
+        }
+        function dibujarCuadrado(x, y, size, color) {
+            ctxFiguras.fillStyle = color;
+            ctxFiguras.fillRect(x, y, size, size);
+            ctxFiguras.strokeStyle = 'black';
+            ctxFiguras.lineWidth = 2;
+            ctxFiguras.strokeRect(x, y, size, size);
+        }
+        function dibujarTriángulo(points, color) {
+            ctxFiguras.fillStyle = color;
+            ctxFiguras.beginPath();
+            ctxFiguras.moveTo(points[0].x, points[0].y);
+            ctxFiguras.lineTo(points[1].x, points[1].y);
+            ctxFiguras.lineTo(points[2].x, points[2].y);
+            ctxFiguras.closePath();
+            ctxFiguras.fill();
+            ctxFiguras.stroke();
+        }
+        function dibujarCírculo(x, y, radius, color) {
+            ctxFiguras.fillStyle = color;
+            ctxFiguras.beginPath();
+            ctxFiguras.arc(x, y, radius, 0, Math.PI * 2);
+            ctxFiguras.fill();
+            ctxFiguras.stroke();
+        }
+        function dibujarRectángulo(x, y, width, height, color) {
+            ctxFiguras.fillStyle = color;
+            ctxFiguras.fillRect(x, y, width, height);
+            ctxFiguras.strokeRect(x, y, width, height);
+        }
+        function dibujarRombo(points, color) {
+            ctxFiguras.fillStyle = color;
+            ctxFiguras.beginPath();
+            ctxFiguras.moveTo(points[0].x, points[0].y);
+            ctxFiguras.lineTo(points[1].x, points[1].y);
+            ctxFiguras.lineTo(points[2].x, points[2].y);
+            ctxFiguras.lineTo(points[3].x, points[3].y);
+            ctxFiguras.closePath();
+            ctxFiguras.fill();
+            ctxFiguras.stroke();
+        }
+        function dibujarFigurasArrastrables() {
+            figuras.forEach(figura => {
+                switch (figura.nombre) {
+                    case 'cuadrado':
+                        dibujarCuadrado(figura.x, figura.y, figura.size, figura.color);
+                        break;
+                    case 'triángulo':
+                        dibujarTriángulo(figura.points, figura.color);
+                        break;
+                    case 'círculo':
+                        dibujarCírculo(figura.x, figura.y, figura.radius, figura.color);
+                        break;
+                    case 'rectángulo':
+                        dibujarRectángulo(figura.x, figura.y, figura.width, figura.color);
+                        break;
+                    case 'rombo':
+                        dibujarRombo(figura.points, figura.color);
+                        break;
+                }
+            });
+        }
+        function isPointInFigura(figura, x, y) {
+            switch (figura.nombre) {
+                case 'cuadrado':
+                    return x > figura.x && x < figura.x + figura.size && y > figura.y && y < figura.y + figura.size;
+                case 'triángulo':
+                    const p1 = figura.points[0]; const p2 = figura.points[1]; const p3 = figura.points[2];
+                    const d1 = (x - p2.x) * (p1.y - p2.y) - (p1.x - p2.x) * (y - p2.y);
+                    const d2 = (x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (y - p3.y);
+                    const d3 = (x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (y - p1.y);
+                    return (d1 <= 0 && d2 <= 0 && d3 <= 0) || (d1 >= 0 && d2 >= 0 && d3 >= 0);
+                case 'círculo':
+                    const dx = x - figura.x; const dy = y - figura.y;
+                    return (dx * dx + dy * dy) < figura.radius * figura.radius;
+                case 'rectángulo':
+                    return x > figura.x && x < figura.x + figura.width && y > figura.y && y < figura.y + figura.height;
+                case 'rombo':
+                    const rp1 = figura.points[0]; const rp2 = figura.points[1]; const rp3 = figura.points[2]; const rp4 = figura.points[3];
+                    const d_rombo_1 = (x - rp2.x) * (rp1.y - rp2.y) - (rp1.x - rp2.x) * (y - rp2.y);
+                    const d_rombo_2 = (x - rp3.x) * (rp2.y - rp3.y) - (rp2.x - rp3.x) * (y - rp3.y);
+                    const d_rombo_3 = (x - rp4.x) * (rp3.y - rp4.y) - (rp3.x - rp4.x) * (y - rp3.y);
+                    const d_rombo_4 = (x - rp1.x) * (rp4.y - rp1.y) - (rp4.x - rp1.x) * (y - rp1.y);
+                    return (d_rombo_1 <= 0 && d_rombo_2 <= 0 && d_rombo_3 <= 0 && d_rombo_4 <= 0) || (d_rombo_1 >= 0 && d_rombo_2 >= 0 && d_rombo_3 >= 0 && d_rombo_4 >= 0);
+                default:
+                    return false;
+            }
+        }
+        function handleMouseDown(e) {
+            const rect = figurasCanvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            for (let i = figuras.length - 1; i >= 0; i--) {
+                if (isPointInFigura(figuras[i], mouseX, mouseY)) {
+                    dragging = true;
+                    draggedObject = figuras[i];
+                    speak(draggedObject.nombre);
+                    if (draggedObject.points) {
+                        offsetX = mouseX - draggedObject.points[0].x;
+                        offsetY = mouseY - draggedObject.points[0].y;
+                    } else {
+                        offsetX = mouseX - draggedObject.x;
+                        offsetY = mouseY - draggedObject.y;
+                    }
+                    figurasCanvas.style.cursor = 'grabbing';
+                    break;
+                }
+            }
+        }
+        function handleMouseMove(e) {
+            if (!dragging) return;
+            figurasCanvas.style.cursor = 'grabbing';
+            const rect = figurasCanvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            if (draggedObject) {
+                if (draggedObject.points) {
+                    const deltaX = mouseX - (draggedObject.points[0].x + offsetX);
+                    const deltaY = mouseY - (draggedObject.points[0].y + offsetY);
+                    draggedObject.points = draggedObject.points.map(p => ({ x: p.x + deltaX, y: p.y + deltaY }));
+                } else {
+                    draggedObject.x = mouseX - offsetX;
+                    draggedObject.y = mouseY - offsetY;
+                }
+                dibujarTodoFiguras();
+            }
+        }
+        function checkCollision() {
+            if (!draggedObject || figurasEnCasa[draggedObject.nombre]) return;
+            let tolerancia = currentAge === 3 ? 50 : (currentAge === 4 ? 30 : 20);
+            switch (draggedObject.nombre) {
+                case 'cuadrado':
+                    if (Math.abs(draggedObject.x - casa.cuadrado.x) < tolerancia && Math.abs(draggedObject.y - casa.cuadrado.y) < tolerancia) {
+                        draggedObject.x = casa.cuadrado.x;
+                        draggedObject.y = casa.cuadrado.y;
+                        figurasEnCasa.cuadrado = true;
+                    }
+                    break;
+                case 'triángulo':
+                    const tri_x = draggedObject.points.reduce((sum, p) => sum + p.x, 0) / 3;
+                    const tri_y = draggedObject.points.reduce((sum, p) => sum + p.y, 0) / 3;
+                    const casa_tri_x = casa.triángulo.points.reduce((sum, p) => sum + p.x, 0) / 3;
+                    const casa_tri_y = casa.triángulo.points.reduce((sum, p) => sum + p.y, 0) / 3;
+                    if (Math.abs(tri_x - casa_tri_x) < tolerancia && Math.abs(tri_y - casa_tri_y) < tolerancia) {
+                        draggedObject.points = casa.triángulo.points;
+                        figurasEnCasa.triángulo = true;
+                    }
+                    break;
+                case 'círculo':
+                    if (Math.abs(draggedObject.x - casa.círculo.x) < tolerancia && Math.abs(draggedObject.y - casa.círculo.y) < tolerancia) {
+                        draggedObject.x = casa.círculo.x;
+                        draggedObject.y = casa.círculo.y;
+                        figurasEnCasa.círculo = true;
+                    }
+                    break;
+                case 'rectángulo':
+                    if (Math.abs(draggedObject.x - casa.rectángulo.x) < tolerancia && Math.abs(draggedObject.y - casa.rectángulo.y) < tolerancia) {
+                        draggedObject.x = casa.rectángulo.x;
+                        draggedObject.y = casa.rectángulo.y;
+                        figurasEnCasa.rectángulo = true;
+                    }
+                    break;
+                case 'rombo':
+                    const rom_x = draggedObject.points.reduce((sum, p) => sum + p.x, 0) / 4;
+                    const rom_y = draggedObject.points.reduce((sum, p) => sum + p.y, 0) / 4;
+                    const casa_rom_x = casa.rombo.points.reduce((sum, p) => sum + p.x, 0) / 4;
+                    const casa_rom_y = casa.rombo.points.reduce((sum, p) => sum + p.y, 0) / 4;
+                    if (Math.abs(rom_x - casa_rom_x) < tolerancia && Math.abs(rom_y - casa_rom_y) < tolerancia) {
+                        draggedObject.points = casa.rombo.points;
+                        figurasEnCasa.rombo = true;
+                    }
+                    break;
+            }
+            if (Object.values(figurasEnCasa).filter(v => v === true).length > 0) {
+                speak(`¡Muy bien, el ${draggedObject.nombre} está en su lugar!`);
+            }
+        }
+        function handleMouseUp() {
+            if (!dragging) return;
+            dragging = false;
+            figurasCanvas.style.cursor = 'grab';
+            checkCollision();
+            draggedObject = null;
+            dibujarTodoFiguras();
+            const figurasPuestas = Object.values(figurasEnCasa).filter(v => v === true).length;
+            if (figurasPuestas === figuras.length && !completado) {
+                completado = true;
+                speak('¡Felicidades! ¡Has construido la casa!');
+                setTimeout(() => {
+                    document.body.classList.remove('game-active');
+                    juegoFiguras.style.display = 'none';
+                }, 3000);
+            }
+        }
+        function dibujarTodoFiguras() {
+            ctxFiguras.clearRect(0, 0, figurasCanvas.width, figurasCanvas.height);
+            dibujarSiluetaCasa();
+            dibujarFigurasArrastrables();
+        }
+        figurasCanvas.addEventListener('mousedown', handleMouseDown);
+        figurasCanvas.addEventListener('mousemove', handleMouseMove);
+        figurasCanvas.addEventListener('mouseup', handleMouseUp);
+        figurasCanvas.addEventListener('mouseout', handleMouseUp);
+        
+    
+        const juegos = {
+            'how-i-feel': {
+                titulo: '¿Cómo me siento hoy? 🤔',
+                instruccion: 'Toca el emoji que representa cómo te sientes. (Puedes intentarlo varias veces.)',
+                preguntas: [
+                    {
+                        instruccion: '¿Cómo te sientes si juegas con tus amigos? Toca el emoji.',
+                        opciones: [ { emoji: '😊', alt: 'Feliz' }, { emoji: '😢', alt: 'Triste' }, { emoji: '😠', alt: 'Enojado' } ],
+                        correcta: 'Feliz'
+                    },
+                    {
+                        instruccion: '¿Cómo te sientes cuando tu mamá o papá te abrazan? Toca el emoji.',
+                        opciones: [ { emoji: '😡', alt: 'Furioso' }, { emoji: '🥰', alt: 'Amado' }, { emoji: '🥱', alt: 'Cansado' } ],
+                        correcta: 'Amado'
+                    },
+                    {
+                        instruccion: '¿Cómo te sientes si no puedes encontrar tu juguete favorito? Toca el emoji.',
+                        opciones: [ { emoji: '😅', alt: 'Nervioso' }, { emoji: '😭', alt: 'Llorando' }, { emoji: '😨', alt: 'Asustado' } ],
+                        correcta: 'Llorando'
+                    },
+                    {
+                        instruccion: '¿Cómo te sientes cuando te dan un regalo sorpresa? Toca el emoji.',
+                        opciones: [ { emoji: '🤩', alt: 'Emocionado' }, { emoji: '😐', alt: 'Indiferente' }, { emoji: '😕', alt: 'Confundido' } ],
+                        correcta: 'Emocionado'
+                    }
+                ]
+            },
+            'my-body-is-mine': {
+                titulo: 'Mi cuerpo es mío ❤️',
+                instruccion: 'Toca la acción que te hace sentir seguro y respetado.',
+                preguntas: [
+                    {
+                        instruccion: 'Si alguien te abraza y no quieres, ¿qué haces?',
+                        opciones: [ { emoji: '🙅‍♂️', alt: 'Decir que no' }, { emoji: '🫂', alt: 'Aceptar el abrazo' }, { emoji: '🤫', alt: 'Quedarte callado' } ],
+                        correcta: 'Decir que no'
+                    },
+                    {
+                        instruccion: '¿Qué haces si un adulto te pide guardar un secreto que te hace sentir incómodo?',
+                        opciones: [ { emoji: '🤫', alt: 'Guardar el secreto' }, { emoji: '🗣️', alt: 'Contárselo a un adulto de confianza' }, { emoji: '🤐', alt: 'No decir nada' } ],
+                        correcta: 'Contárselo a un adulto de confianza'
+                    },
+                    {
+                        instruccion: '¿A quién le puedes decir todo lo que sientes sin miedo?',
+                        opciones: [ { emoji: '🤷‍♂️', alt: 'A nadie' }, { emoji: '🤐', alt: 'A una persona cualquiera' }, { emoji: '👨‍👩‍👧', alt: 'A tus padres o guardianes' } ],
+                        correcta: 'A tus padres o guardianes'
+                    }
+                ]
+            },
+            'brushing-time': {
+                titulo: '¡Aprende a lavarte los dientes! 🦷',
+                instruccion: '¡Toca los emojis para ordenar los pasos de la rutina!',
+                preguntas: [
+                    {
+                        instruccion: 'Paso 1: ¿Qué necesitas primero?',
+                        opciones: [ { emoji: '🪥', alt: 'Cepillo de dientes' }, { emoji: '🧽', alt: 'Esponja' }, { emoji: '🧼', alt: 'Jabón' } ],
+                        correcta: 'Cepillo de dientes'
+                    },
+                    {
+                        instruccion: 'Paso 2: ¿Qué le pones al cepillo?',
+                        opciones: [ { emoji: '🪥', alt: 'Cepillo de dientes' }, { emoji: '🧴', alt: 'Pasta dental' }, { emoji: '🚰', alt: 'Grifo de agua' } ],
+                        correcta: 'Pasta dental'
+                    },
+                    {
+                        instruccion: 'Paso 3: ¿Qué haces con el cepillo y la pasta?',
+                        opciones: [ { emoji: '🏃‍♂️', alt: 'Corriendo' }, { emoji: '😁', alt: 'Cepillando los dientes' }, { emoji: '😴', alt: 'Durmiendo' } ],
+                        correcta: 'Cepillando los dientes'
+                    },
+                    {
+                        instruccion: 'Paso 4: ¿Qué usas para enjuagarte?',
+                        opciones: [ { emoji: '🥛', alt: 'Vaso de leche' }, { emoji: '🚰', alt: 'Grifo de agua' }, { emoji: '🥤', alt: 'Vaso con pajita' } ],
+                        correcta: 'Grifo de agua'
+                    }
+                ]
+            }
+        };
+
+        let juegoEmojiData = null;
+        let preguntaActualIndex = 0;
+        let puntosEmojiGame = 0;
+
+        function cargarJuegoEmojis(gameId) {
+            juegoEmojiData = juegos[gameId];
+            if (!juegoEmojiData) {
+                console.error("Juego no encontrado:", gameId);
+                return;
+            }
+            preguntaActualIndex = 0;
+            puntosEmojiGame = 0;
+            renderizarPreguntaEmoji();
+        }
+
+        function renderizarPreguntaEmoji() {
+            const container = document.getElementById(currentGame === 'brushing-time' || currentGame === 'how-i-feel' || currentGame === 'my-body-is-mine' ? 'juego-emojis' : null).querySelector('.juego-emojis-container');
+            const titulo = container.querySelector('#emoji-game-title');
+            const instruccion = container.querySelector('#emoji-game-instruction');
+            const opcionesDiv = container.querySelector('#opciones-emojis');
+            const mensaje = container.querySelector('#emoji-game-message');
+
+            if (preguntaActualIndex >= juegoEmojiData.preguntas.length) {
+                // Fin del juego
+                titulo.textContent = '🎉 ¡Juego terminado!';
+                instruccion.textContent = '¡Buen trabajo! ¡Has aprendido mucho!';
+                opcionesDiv.innerHTML = '';
+                mensaje.innerHTML = '';
+                const btnReiniciar = document.createElement('button');
+                btnReiniciar.textContent = 'Jugar de nuevo';
+                btnReiniciar.onclick = () => cargarJuegoEmojis(currentGame);
+                opcionesDiv.appendChild(btnReiniciar);
+                speak('¡Juego terminado! ¡Buen trabajo!');
+                return;
+            }
+
+            const pregunta = juegoEmojiData.preguntas[preguntaActualIndex];
+
+            titulo.textContent = juegoEmojiData.titulo;
+            instruccion.textContent = pregunta.instruccion;
+            opcionesDiv.innerHTML = '';
+            mensaje.innerHTML = '';
+
+            pregunta.opciones.forEach(opcion => {
+                const span = document.createElement('span');
+                span.className = 'emoji-opcion';
+                span.textContent = opcion.emoji;
+                span.setAttribute('data-alt', opcion.alt);
+                span.onclick = () => manejarRespuestaEmoji(opcion.alt, pregunta);
+                opcionesDiv.appendChild(span);
+            });
+            speak(pregunta.instruccion);
+        }
+
+        function manejarRespuestaEmoji(respuesta, pregunta) {
+            const container = document.getElementById(currentGame === 'brushing-time' || currentGame === 'how-i-feel' || currentGame === 'my-body-is-mine' ? 'juego-emojis' : null).querySelector('.juego-emojis-container');
+            const mensaje = container.querySelector('#emoji-game-message');
+            if (respuesta === pregunta.correcta) {
+                mensaje.className = 'mensaje-interaccion correcto';
+                mensaje.textContent = '¡Correcto!';
+                speak('¡Correcto!');
+                preguntaActualIndex++;
+                setTimeout(renderizarPreguntaEmoji, 1500);
+            } else {
+                mensaje.className = 'mensaje-interaccion incorrecto';
+                mensaje.textContent = '¡Inténtalo de nuevo!';
+                speak('¡Inténtalo de nuevo!');
+            }
+        }
+        
+        gameCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const gameId = card.getAttribute('data-game-id');
+                if (gameId === 'brushing-time' || gameId === 'how-i-feel' || gameId === 'my-body-is-mine') {
+                    currentGame = gameId;
+                    ageModal.style.display = 'flex';
+                } else {
+                    showAgeModal(gameId);
+                }
+            });
+        });
+
+        ageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentAge = parseInt(button.dataset.age);
+                if (currentAge >= 3 && currentAge <= 6) {
+                    ageMessage.style.color = 'var(--color-verde-jugueton)';
+                    ageMessage.textContent = `¡Excelente! Te llevaremos a un juego especial para tu edad.`;
+                    setTimeout(() => {
+                        ageModal.style.display = 'none';
+                        document.body.classList.add('game-active');
+                        juego3Anios.style.display = 'none';
+                        juegoLetras.style.display = 'none';
+                        juegoColores.style.display = 'none';
+                        juegoFiguras.style.display = 'none';
+                        juegoDientes.style.display = 'none';
+                        juegoEmojis.style.display = 'none';
+
+                        if (currentGame === 'counting-animals') {
+                            juego3Anios.style.display = 'flex';
+                            gameMaxCount = (currentAge - 2) * 5;
+                            currentCount = 1;
+                            currentAnimalIcon = getRandomAnimalIcon();
+                            loadGameAnimals();
+                        } else if (currentGame === 'find-the-letter') {
+                            juegoLetras.style.display = 'flex';
+                            loadLetterGame();
+                        } else if (currentGame === 'bouncing-colors') {
+                            juegoColores.style.display = 'flex';
+                            loadColorGame();
+                        } else if (currentGame === 'what-shape-is-it') {
+                            juegoFiguras.style.display = 'flex';
+                            loadFigurasGame();
+                        } else if (currentGame === 'brushing-time' || currentGame === 'how-i-feel' || currentGame === 'my-body-is-mine') {
+                             const targetGameElement = document.getElementById(currentGame === 'brushing-time' ? 'juego-lavarse-dientes' : 'juego-emojis');
+                             targetGameElement.style.display = 'flex';
+                             cargarJuegoEmojis(currentGame);
+                        }
+                    }, 1500);
+                } else {
+                    ageMessage.style.color = 'var(--color-naranja-divertido)';
+                    ageMessage.textContent = `Lo sentimos, este sitio está diseñado para niños de 3 a 6 años.`;
+                }
+            });
+        });
+        closeBtn.addEventListener('click', () => {
+            ageModal.style.display = 'none';
+        });
+        ageModal.addEventListener('click', (event) => {
+            if (event.target === ageModal) {
+                ageModal.style.display = 'none';
+            }
+        });
+        goBackBtnAnimals.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juego3Anios.style.display = 'none';
+            window.location.hash = '#juegos';
+            currentCount = 1;
+            currentAnimalIcon = '';
+        });
+        goBackBtnLetters.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juegoLetras.style.display = 'none';
+            window.location.hash = '#juegos';
+            if (intervalIdLetras) clearInterval(intervalIdLetras);
+            letrasCayendo = [];
+        });
+        goBackBtnColores.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juegoColores.style.display = 'none';
+            window.location.hash = '#juegos';
+            if(crearColorInterval) clearInterval(crearColorInterval);
+            coloresSaltarines = [];
+        });
+        goBackBtnFiguras.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juegoFiguras.style.display = 'none';
+            window.location.hash = '#juegos';
+        });
+        goBackBtnDientes.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juegoDientes.style.display = 'none';
+            window.location.hash = '#juegos';
+        });
+        goBackBtnEmojis.addEventListener('click', () => {
+            document.body.classList.remove('game-active');
+            juegoEmojis.style.display = 'none';
+            window.location.hash = '#juegos';
+        });
+
+        window.addEventListener('resize', () => {
+            if (juegoLetras.style.display === 'flex') {
+                canvasLetras.width = window.innerWidth;
+                canvasLetras.height = window.innerHeight;
+            }
+            if (juegoColores.style.display === 'flex') {
+                canvasColores.width = window.innerWidth;
+                canvasColores.height = window.innerHeight;
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+
+            const subject = encodeURIComponent('¡Gracias por unirte a Aprendemos Jugando!');
+            const body = encodeURIComponent(`Hola ${name},
+
+Gracias por contactarnos. ¡Qué gusto tenerte a bordo!
+
+Te mantendremos al tanto de las actualizaciones, nuevos juegos y contenidos divertidos para los peques.
+
+¡Saludos!
+El equipo de Aprendemos Jugando
+
+---
+Tu mensaje original:
+${message}`);
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
